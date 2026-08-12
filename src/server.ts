@@ -14,14 +14,8 @@ export function startServer(types: ParsedType[], port: number, count: number){
     }
 
     for (const [route, data] of cache.entries()) {
-        app.get(`/${route}/:index`, (req, res) => {
-            const index = Number(req.params.index);
-            const item = data[index];
-            if (!item) {
-                res.status(404).json({error: `No ${route} at index ${index}`});
-                return;
-            }
-            res.json(item);
+        app.get(`/${route}`, (req, res) => {
+            res.json(data);
         });
     }
     app.get("/", (_req, res) => {
