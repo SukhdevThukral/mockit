@@ -1,14 +1,12 @@
 {
-  "name": "mockit",
+  "name": "ts-mockit",
   "version": "1.0.0",
   "description": "Generates a realistic mock API straight from your TypeScript types",
   "main": "dist/cli.js",
   "bin":{
-    "mockit":"dist/cli.js"
+    "ts-mockit":"dist/cli.js"
   },
-  "files":[
-    "dist"
-  ],
+  "files":["dist"],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli.ts",
