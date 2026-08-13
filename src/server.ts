@@ -35,13 +35,27 @@ export function startServer(types: ParsedType[], port: number, count: number){
         });
     });
 
-    app.listen(port, () => {
-        console.log(`\nmockit server running at http://localhost:${port}\n`);
+    tryListen(app, port, cache);
+}
+
+function tryListen(app: express.Express, port: number, cache: Map<string, any[]>, attempt = 0) {
+    const server = app.listen(port, () => {
+        console.log(`\nmockit server running at https://localhost:${port}\n`);
         console.log("Available endpoints:");
-        for (const route of cache.keys()) {
+        for (const route of cache.keys()){
             console.log(`   GET http://localhost:${port}/${route}`);
             console.log(`   GET http://localhost:${port}/${route}/:index`);
         }
-        console.log("");
+        console.log("")
+    });
+
+    server.on("error", (err: NodeJS.ErrnoException) => {
+        if(err.code === "EADDRINUSE" && attempt < 10) {
+            console.log(`Port ${port} is busy, trying ${port + 1}...`);
+            tryListen(app, port + 1, cache, attempt + 1);
+        } else {
+            console.error(`\nFailed to start server: ${err.message}\n`);
+            process.exit(1);
+        }
     });
 }
