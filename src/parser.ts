@@ -57,7 +57,7 @@ function typeToShape(type: ts.Type, checker: ts.TypeChecker, seen: Set<ts.Type>)
     if (type.isNumberLiteral()) return { kind: "literal", value: type.value};
 
     const symbolName = type.getSymbol()?.getName();
-    if (symbolName === "Data") return { kind: "date" };
+    if (symbolName === "Date") return { kind: "date" };
 
     if (checker.isArrayType(type)){
         const arrayType = type as ts.TypeReference;
