@@ -1,5 +1,5 @@
 {
-  "name": "ts-mockit",
+  "name": "@sukhdevth./ts-mockit",
   "version": "1.0.0",
   "description": "Generates a realistic mock API straight from your TypeScript types",
   "main": "dist/cli.js",
