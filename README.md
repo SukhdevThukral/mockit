@@ -2,7 +2,7 @@
 
 _The types you already wrote, turned into a working mock API._
 
-[![npm version](https://img.shields.io/npm/v/@sukhdevthukral/ts-mockit?color=black)](https://www.npmjs.com/package/@sukhdevthukral/ts-mockit)
+[![npm version](https://img.shields.io/npm/v/@sukhdevth./ts-mockit?color=black)](https://www.npmjs.com/package/@sukhdevth./ts-mockit)
 ![zero config](https://img.shields.io/badge/zero--config-yes-black)
 ![license](https://img.shields.io/badge/license-MIT-black)
 
@@ -13,7 +13,7 @@ _The types you already wrote, turned into a working mock API._
 You already write TypeScript interfaces. `ts-mockit` reads them and spins up a real local API returning realistic fake date that matches your types exactly - no manual JSON, no hand-roplled mock server, no waiting on the backend.
 
 ```bash
-npx @sukhdevthukral/ts-mockit ./types/User.ts
+npx @sukhdevth./ts-mockit ./types/User.ts
 ```
 
 ```ts
@@ -88,7 +88,7 @@ export interface User {
 ## Usage
 
 ```bash
-npx @sukhdevthukral/ts-mockit <file> [options]
+npx @sukhdevth./ts-mockit <file> [options]
 ```
 
 | Option | Description | Default |
