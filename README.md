@@ -13,7 +13,7 @@ _The types you already wrote, turned into a working mock API._
 You already write TypeScript interfaces. `ts-mockit` reads them and spins up a real local API returning realistic fake date that matches your types exactly - no manual JSON, no hand-roplled mock server, no waiting on the backend.
 
 ```bash
-npx @sukhdevth./ts-mockit ./types/User.ts
+npx typemock-api hard-example.ts
 ```
 
 ```ts
@@ -29,8 +29,9 @@ export interface User {
 mockit server running at http://localhost:4000
  
 GET  /user        → 20 fake users
-GET  /user/0      → one fake user
+GET  /user/0      → one fake user 
 ```
+Note: :index is a placeholder. Replace it with the item index you want to access, e.g. /post/0, /post/1, or /post/2.
 
 That's it!! Your frontend now has a real endpoint to build against, today.
 
