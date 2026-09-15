@@ -2,7 +2,7 @@ import express from "express";
 import { ParsedType } from "./parser";
 import { generateMany } from "./generator";
 
-export function startServer(types: ParsedType[], port: number, count: number){
+export function startServer(types: ParsedType[], port: number, count: number) {
     const app = express();
 
     const cache = new Map<string, any[]>();
@@ -14,23 +14,33 @@ export function startServer(types: ParsedType[], port: number, count: number){
     }
 
     for (const [route, data] of cache.entries()) {
-        app.get(`/${route}`, (req, res) => {
+        // GET /post
+        app.get(`/${route}`, (_req, res) => {
             res.json(data);
         });
-        app.get(`/${route}/:index`, (req,res) => {
+
+        // GET /post/0, /post/1, /post/2, etc.
+        app.get(`/${route}/:index`, (req, res) => {
             const index = Number(req.params.index);
-            const item = data[index];
-            if(!item) {
-                res.status(404).json({ error: `No ${route} at index ${index}`});
+
+            if (
+                !Number.isInteger(index) ||
+                index < 0 ||
+                index >= data.length
+            ) {
+                res.status(404).json({
+                    error: `No ${route} at index ${req.params.index}`
+                });
                 return;
             }
-            res.json(item);
-        });
 
+            res.json(data[index]);
+        });
     }
+
     app.get("/", (_req, res) => {
         res.json({
-            message: "MOCKIT IS RUNNING!!",
+            message: "TYPEMOCK-API IS RUNNING!",
             endpoints: Array.from(cache.keys()).map((route) => `/${route}`),
         });
     });
@@ -38,19 +48,28 @@ export function startServer(types: ParsedType[], port: number, count: number){
     tryListen(app, port, cache);
 }
 
-function tryListen(app: express.Express, port: number, cache: Map<string, any[]>, attempt = 0) {
+function tryListen(
+    app: express.Express,
+    port: number,
+    cache: Map<string, any[]>,
+    attempt = 0
+) {
     const server = app.listen(port, () => {
-        console.log(`\nmockit server running at https://localhost:${port}\n`);
+        console.log(`\nTypeMock API running at http://localhost:${port}\n`);
+
         console.log("Available endpoints:");
-        for (const route of cache.keys()){
+
+        for (const route of cache.keys()) {
             console.log(`   GET http://localhost:${port}/${route}`);
             console.log(`   GET http://localhost:${port}/${route}/:index`);
         }
-        console.log("")
+
+        console.log("");
+        console.log("Note: :index is a placeholder. Replace it with the item index (e.g. 0, 1, 2).");
     });
 
     server.on("error", (err: NodeJS.ErrnoException) => {
-        if(err.code === "EADDRINUSE" && attempt < 10) {
+        if (err.code === "EADDRINUSE" && attempt < 10) {
             console.log(`Port ${port} is busy, trying ${port + 1}...`);
             tryListen(app, port + 1, cache, attempt + 1);
         } else {
