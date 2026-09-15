@@ -1,10 +1,10 @@
 {
-  "name": "@sukhdevth./ts-mockit",
-  "version": "1.0.1",
+  "name": "typemock-api",
+  "version": "1.0.5",
   "description": "Generates a realistic mock API straight from your TypeScript types",
   "main": "dist/cli.js",
   "bin": {
-    "ts-mockit": "dist/cli.js"
+    "typemock-api": "dist/cli.js"
   },
   "files": [
     "dist"
