@@ -8,6 +8,9 @@ _The types you already wrote, turned into a working mock API._
 
 ---
 
+<img width="842" height="722" alt="mockit" src="https://github.com/user-attachments/assets/62af675f-ed56-42da-814d-72b5b5bf9ddf" />
+
+
 ## Introduction
 
 You already write TypeScript interfaces. `ts-mockit` reads them and spins up a real local API returning realistic fake date that matches your types exactly - no manual JSON, no hand-roplled mock server, no waiting on the backend.
