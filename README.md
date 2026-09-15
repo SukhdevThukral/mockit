@@ -89,7 +89,7 @@ export interface User {
 ## Usage
 
 ```bash
-npx @sukhdevth./ts-mockit <file> [options]
+npx typemock-api <file> [options]
 ```
 
 | Option | Description | Default |
